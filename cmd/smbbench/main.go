@@ -74,7 +74,7 @@ func main() {
 			log.Fatal(err)
 		}
 		t0 = time.Now()
-		n, err := io.CopyBuffer(io.Discard, struct{ io.Reader }{f}, block)
+		n, err := io.CopyBuffer(struct{ io.Writer }{io.Discard}, struct{ io.Reader }{f}, block)
 		f.Close()
 		if err != nil || n != total {
 			log.Fatalf("read %d of %d: %v", n, total, err)
