@@ -13,6 +13,7 @@ import (
 	"log"
 	"net"
 	"os"
+	"runtime/pprof"
 	"time"
 
 	smb2 "github.com/cloudsoda/go-smb2"
@@ -26,7 +27,13 @@ func main() {
 	sizeMB := flag.Int("size", 1024, "file size in MiB")
 	blockMB := flag.Int("block", 1, "application I/O size in MiB")
 	runs := flag.Int("runs", 3, "repetitions")
+	cpu := flag.String("cpuprofile", "", "write cpu profile")
 	flag.Parse()
+	if *cpu != "" {
+		pf, _ := os.Create(*cpu)
+		pprof.StartCPUProfile(pf)
+		defer pprof.StopCPUProfile()
+	}
 
 	d := &smb2.Dialer{Initiator: &smb2.NTLMInitiator{User: *user, Password: *pass}}
 	s, err := d.Dial(context.Background(), *addr)
