@@ -219,7 +219,7 @@ func pattern(n int) []byte {
 func TestReadAtSeveralChunks(t *testing.T) {
 	const mib = 1 << 20
 	data := pattern(9*mib + 100)
-	f, srv := newLatencyFile(t, 2*time.Millisecond, data, nil)
+	f, srv := newLatencyFile(t, 20*time.Millisecond, data, nil)
 
 	for _, tc := range []struct {
 		name string
@@ -322,7 +322,7 @@ func TestReadAtSigned(t *testing.T) {
 
 func TestWriteAtSeveralChunks(t *testing.T) {
 	const mib = 1 << 20
-	f, srv := newLatencyFile(t, 2*time.Millisecond, nil, nil)
+	f, srv := newLatencyFile(t, 20*time.Millisecond, nil, nil)
 
 	want := []byte(nil)
 	off := 0
